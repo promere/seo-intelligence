@@ -3,14 +3,13 @@
 import asyncio
 from datetime import timedelta
 from urllib.parse import urlsplit
-from zoneinfo import ZoneInfo
 
 from googleapiclient.errors import HttpError
 from sqlalchemy import func, select, tuple_, update
 from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy.exc import OperationalError
 
-from app.core.config import settings
+from app.core.config import PACIFIC, settings
 from app.core.database import async_session_factory
 from app.core.logging import logger
 from app.crawler.network import CrawlBlocked, exclusion, normalize
@@ -25,7 +24,6 @@ from app.workers.process_lock import process_lock
 from app.workers.scheduler import worker_lock_path
 
 BUDGET = 200
-PACIFIC = ZoneInfo("America/Los_Angeles")
 STALE_DAYS = 30
 
 

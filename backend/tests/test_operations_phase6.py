@@ -11,6 +11,13 @@ from app.workers.notifications import AlertPolicy,observe,performance_alerts
 from app.workers.operations import due_slot,next_slot
 
 
+@pytest.fixture
+def istanbul_schedule(monkeypatch):
+    from app.core.config import settings
+
+    monkeypatch.setattr(settings, "operations_timezone", "Europe/Istanbul")
+
+
 def fixture_report():
     return {"title":"SEO İstanbul <script>unsafe</script>","created":"2026-12-01","start":"2026-11-01","end":"2026-11-07",
             "prior":"2026-10-25","prior_end":"2026-10-31","limitations":["Some observed days unavailable"],
@@ -57,7 +64,7 @@ async def test_alert_acknowledgement_suppresses_duplicates_and_reopens(client,db
     assert len((await client.get(base+"/"+entry["key"]+"/history")).json())==3
 
 
-def test_weekly_scheduler_uses_latest_due_istanbul_slot():
+def test_weekly_scheduler_uses_latest_due_istanbul_slot(istanbul_schedule):
     clock=datetime(2026,12,1,0,0,tzinfo=timezone.utc)
     config={"cadence":"weekly","hour":3,"minute":30,"weekday":0}
     assert due_slot(clock,config).isoformat()=="2026-11-30T03:30:00+03:00"
@@ -116,7 +123,7 @@ async def test_scoped_search_and_saved_views(client,db_session,sample_project):
     assert (await client.delete("/api/v1/views/"+identifier+"?confirm=true")).status_code==200
 
 @pytest.mark.asyncio
-async def test_sitemap_recovery_spawns_one_job_and_retains_next_week(db_session,sample_project):
+async def test_sitemap_recovery_spawns_one_job_and_retains_next_week(db_session,sample_project,istanbul_schedule):
     from app.models.audit import CrawlRun
     from app.models.operations import LocalTask
     from app.workers.operations import TASKS,tick

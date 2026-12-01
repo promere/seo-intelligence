@@ -20,6 +20,7 @@ from app.api.v1.intelligence import Db, project_or_404
 from app.api.v1.keywords import _sanitize_csv_cell
 from app.crawler.audit import indexability
 from app.crawler.network import CrawlBlocked
+from app.core.config import PACIFIC
 from app.models.analysis import AnalysisJob
 from app.models.audit import AuditFinding, CrawlRun, CrawlURL
 from app.models.cannibalization import PreferredLandingPage
@@ -28,7 +29,7 @@ from app.models.intelligence import KeywordGroup, KeywordProfile
 from app.models.topics import TopicCluster, TopicOverride
 from app.models.gsc import GSCKeywordPageDaily, GSCPageDaily
 from app.models.indexing import Inspection, InspectionBudget, InspectionJob, InspectionReview, InspectionReviewEvent, InventorySource, utcnow
-from app.workers.inspection import BUDGET, PACIFIC, STALE_DAYS, enqueue, property_url
+from app.workers.inspection import BUDGET, STALE_DAYS, enqueue, property_url
 
 router = APIRouter(prefix="/projects/{project_id}/indexing", tags=["indexing"])
 

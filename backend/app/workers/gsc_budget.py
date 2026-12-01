@@ -1,11 +1,10 @@
 from datetime import datetime
-from zoneinfo import ZoneInfo
 
 from sqlalchemy.dialects.sqlite import insert
 
 from app.models.gsc import GSCRequestBudget
 
-from app.core.config import settings
+from app.core.config import PACIFIC, settings
 from app.core.database import async_engine
 from app.integrations.base import GSCQuotaExceededError
 
@@ -16,7 +15,7 @@ class DailyBudgetExhausted(GSCQuotaExceededError):
 
 async def reserve_request(historical=False) -> None:
     """Count attempts before sending them, including failed calls and retries."""
-    day = datetime.now(ZoneInfo("America/Los_Angeles")).date()
+    day = datetime.now(PACIFIC).date()
     limit=settings.gsc_daily_quota_limit
     if historical:
         limit=max(1,limit-min(120,max(1,limit//10)))

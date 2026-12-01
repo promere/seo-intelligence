@@ -1,14 +1,13 @@
 import asyncio
 import uuid
 from datetime import date, datetime, timedelta
-from zoneinfo import ZoneInfo
 from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.analytics.dashboard import get_data_freshness
-from app.core.config import settings
+from app.core.config import PACIFIC, settings
 from app.core.database import get_db
 from app.core.logging import logger
 from app.integrations.google_search_console.auth import get_gsc_service
@@ -210,7 +209,7 @@ async def trigger_historical_sync(
     # Calculate dates
     cutoff = finalized_cutoff()
     if request.end_date and request.end_date > cutoff:
-        today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
+        today = datetime.now(PACIFIC).date()
 
         def query_finalized_boundary():
             client = get_gsc_service(settings.gsc_service_account_path)

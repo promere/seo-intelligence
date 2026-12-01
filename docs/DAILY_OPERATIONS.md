@@ -10,4 +10,4 @@ Use `./scripts/backup.ps1` for a consistent backup. Test a restore on an isolate
 
 Pending Google work with a future Pacific eligibility date is a quota deferral. When a worker is stale, inspect System Health and its local logs. Keep logs, report files and backups private.
 
-Daily maintenance uses the Windows time zone by default. Set an IANA name in OPERATIONS_TIMEZONE to override it. Google quota and finalized-date boundaries keep their separate Pacific time basis.
+Daily maintenance uses the Windows time zone by default. Set an IANA name such as Europe/Istanbul in OPERATIONS_TIMEZONE to override it. If a time zone cannot load, check the name and rerun the setup script to reinstall the locked tzdata package. Google quotas and finalized Search Console dates use America/Los_Angeles, including daylight saving time.

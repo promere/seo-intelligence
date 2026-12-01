@@ -14,7 +14,7 @@ from sqlalchemy.dialects.sqlite import insert
 
 from app.analytics.report_artifacts import artifact_directory
 from app.api.v1.intelligence import Db
-from app.core.config import PROJECT_ROOT
+from app.core.config import PACIFIC, PROJECT_ROOT, settings
 from app.models.analysis import AnalysisJob
 from app.models.audit import CrawlRun
 from app.models.gsc import GSCRequestBudget,SyncPartition
@@ -24,7 +24,6 @@ from app.models.operations import LocalTask,OperationsSetting,ReportArtifact,utc
 from app.models.project import Project
 from app.workers import storage
 from app.workers.heartbeat import heartbeat_path,heartbeat_state
-from app.core.config import settings
 from app.workers.operations import NATIVE,TASKS,config_for,next_slot,storage_policy
 from app.workers.retention import Retention,apply,preview
 
@@ -94,7 +93,7 @@ async def tasks(db:Db):
                 if previous:
                     deferred=previous.metadata_.get("resume_on")
                     state|={"status":"Quota deferred" if previous.status=="pending" and deferred and
-                             deferred>clock.astimezone(__import__("zoneinfo").ZoneInfo("America/Los_Angeles")).date().isoformat()
+                             deferred>clock.astimezone(PACIFIC).date().isoformat()
                              else previous.status,"started":previous.started_at or previous.created_at}
                     if previous.status=="completed": state["success"]=previous.completed_at
             elif key=="inspection":
@@ -191,9 +190,7 @@ async def check_backup(name:str,db:Db):
 
 @router.get("/health")
 async def health(db:Db):
-    from app.core.config import settings
-    from zoneinfo import ZoneInfo
-    day=utcnow().astimezone(ZoneInfo("America/Los_Angeles")).date()
+    day=utcnow().astimezone(PACIFIC).date()
     clock=utcnow()
     worker={name:heartbeat_state(heartbeat_path(name)) for name in ("analysis","crawler","inspection","operations")}
     next_tick=None

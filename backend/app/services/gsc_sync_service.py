@@ -1,7 +1,6 @@
 import asyncio
 from calendar import monthrange
 import uuid
-from zoneinfo import ZoneInfo
 
 from app.integrations.base import GSCQuotaExceededError
 from datetime import date, datetime, timedelta, timezone
@@ -9,7 +8,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.config import settings
+from app.core.config import PACIFIC, settings
 from app.core.logging import logger
 from app.integrations.google_search_console.auth import get_gsc_service
 from app.integrations.google_search_console.client import fetch_all_search_analytics
@@ -19,7 +18,7 @@ from app.repositories.jobs_repo import JobsRepository
 from app.repositories.project_repo import ProjectRepository
 
 def finalized_cutoff() -> date:
-    return datetime.now(ZoneInfo('America/Los_Angeles')).date() - timedelta(days=3)
+    return datetime.now(PACIFIC).date() - timedelta(days=3)
 
 
 def historical_floor(cutoff: date) -> date:

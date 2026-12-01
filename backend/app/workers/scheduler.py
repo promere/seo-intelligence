@@ -1,7 +1,6 @@
 import asyncio
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 from apscheduler.jobstores.sqlalchemy import SQLAlchemyJobStore
 from apscheduler.schedulers.asyncio import AsyncIOScheduler, run_in_event_loop
@@ -9,7 +8,7 @@ from sqlalchemy import case, delete, func, select, update
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.config import settings
+from app.core.config import PACIFIC, settings
 from app.core.database import async_engine, get_sync_engine
 from app.core.logging import logger, setup_logging
 from app.integrations.base import GSCQuotaExceededError
@@ -102,7 +101,7 @@ async def claim_next_job(session, reporting_day):
 
 async def process_queue():
     now = datetime.now(settings.local_timezone)
-    reporting_day = now.astimezone(ZoneInfo("America/Los_Angeles")).date()
+    reporting_day = now.astimezone(PACIFIC).date()
     async with AsyncSession(async_engine, expire_on_commit=False) as session:
         if settings.gsc_configured:
             await enqueue_scheduled(session, now, finalized_cutoff())

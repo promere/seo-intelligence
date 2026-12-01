@@ -3,12 +3,25 @@ import json
 from pathlib import Path
 from typing import List
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-from tzlocal import get_localzone
+from tzlocal import get_localzone_name
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
+
+def timezone_for(name: str) -> ZoneInfo:
+    try:
+        return ZoneInfo(name)
+    except (ZoneInfoNotFoundError, ValueError) as exc:
+        raise ValueError(
+            f"Cannot load IANA time zone {name!r}. Check the zone name and run "
+            "./scripts/setup-dev.ps1 to reinstall the locked dependencies, including tzdata."
+        ) from exc
+
+
+PACIFIC = timezone_for("America/Los_Angeles")
 
 
 def absolute_database_url(value: str) -> str:
@@ -47,15 +60,21 @@ class Settings(BaseSettings):
     @classmethod
     def validate_operations_timezone(cls, value: str) -> str:
         if value:
-            try:
-                ZoneInfo(value)
-            except ZoneInfoNotFoundError as exc:
-                raise ValueError("Use a valid IANA time zone, such as Etc/UTC.") from exc
+            timezone_for(value)
         return value
 
     @property
-    def local_timezone(self):
-        return ZoneInfo(self.operations_timezone) if self.operations_timezone else get_localzone()
+    def local_timezone(self) -> ZoneInfo:
+        if self.operations_timezone:
+            return timezone_for(self.operations_timezone)
+        try:
+            name = get_localzone_name()
+        except (LookupError, OSError, ValueError) as exc:
+            raise ValueError(
+                "Cannot detect the system time zone. Set OPERATIONS_TIMEZONE in .env "
+                "to an IANA zone such as Europe/Istanbul."
+            ) from exc
+        return timezone_for(name)
 
     # GSC sync
     gsc_schedule_hour: int = Field(7, ge=0, le=23)
