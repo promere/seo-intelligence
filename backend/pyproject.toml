@@ -21,7 +21,7 @@ dependencies = [
     "google-auth-httplib2==0.2.0",
     "apscheduler==3.10.4",
     # Windows needs packaged IANA data for ZoneInfo.
-    "tzdata==2025.2",
+    "tzdata==2026.6",
     "tzlocal==5.4.5",
     "structlog==24.4.0",
 ]
