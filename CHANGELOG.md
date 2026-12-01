@@ -1,8 +1,10 @@
 # Changelog
 
-## 0.1.0 — release candidate
+## v0.1.0
 
-- Native Windows operation with an isolated synthetic demo profile.
-- Search Console and URL Inspection, technical crawling, sitemap monitoring and content intelligence.
-- Local reports, optimization evaluations, scheduled operations, verified backups and retention previews.
-- Generic public documentation and synthetic test workflows. The project license is pending selection.
+- Native Windows operation with an isolated synthetic demonstration.
+- Search Console performance, trends, opportunities, cannibalization and keyword clusters.
+- Technical crawling, sitemaps, indexing, internal links, content and change intelligence.
+- Local reports, optimization evaluations, scheduled operations and verified SQLite backups.
+- Consistent IANA timezone handling across Windows environments, with Pacific daylight-saving coverage for Search Console.
+- Apache License 2.0 and documentation for installation, operation, contributions and security reporting.

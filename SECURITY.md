@@ -1,7 +1,5 @@
 # Security policy
 
-Promere SEO Intelligence is for a trusted single user on Windows. Only expose its listeners on loopback. The database and report files are private and the application has no application-level authentication.
+Promere SEO Intelligence is a local Windows application for a trusted single user. It has no application-level authentication. Keep the frontend and API on loopback and protect the SQLite database, exports, backups and credential files with Windows file permissions.
 
-Report suspected vulnerabilities privately to the maintainer through an agreed contact or the repository's private vulnerability reporting once enabled. Include impact, affected version and safe reproduction details. Redact keys, account details, URLs and production evidence. Use reserved domains and synthetic data in any reproduction. Do not file public issues with sensitive information.
-
-Keep dependencies patched through the review workflow. Never add secrets to Git or front-end environment variables.
+Report vulnerabilities privately to [opensource@promereconsulting.com](mailto:opensource@promereconsulting.com) or use [GitHub private vulnerability reporting](https://github.com/promere/seo-intelligence/security/advisories/new) when enabled. Include the affected version, impact and steps using synthetic data. Redact secrets, production data and private URLs. Keep vulnerability reports out of public issues and pull requests.

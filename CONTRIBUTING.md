@@ -1,5 +1,7 @@
 # Contributing
 
-Use a local branch and an isolated test profile. Run the locked setup, `./scripts/test.ps1`, and the frontend build. For browser changes, run the Edge suite with `./scripts/test.ps1 -Browser` using a separate test database and no Google credentials.
+Use an isolated local branch and synthetic fixtures under reserved domains. Run the locked Windows setup, backend and frontend tests, and the frontend build. Start an isolated instance without Google credentials for the Edge browser suite. See the [README](README.md) and [daily operations guide](docs/DAILY_OPERATIONS.md).
 
-Include a focused description, test results, and any migration or operational effects in a pull request. Use synthetic fixtures under reserved domains. Keep data, credentials, backups, crawls, reports and logs out of the repository. Discuss large changes before implementing them. See the license status before distributing code.
+Describe the change, tests, and any migration or operational effects in your pull request. Keep credentials, private data, backups, crawls, reports and logs out of the repository. Contributions are licensed under [Apache License 2.0](LICENSE). Preserve applicable third-party notices.
+
+Discuss larger changes in the [project repository](https://github.com/promere/seo-intelligence). Use the [security policy](SECURITY.md) for vulnerability reports.

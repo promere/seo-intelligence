@@ -1,6 +1,6 @@
 # Search Console setup
 
-In Google Cloud, enable the Search Console API and create a service account. Grant that service account read access to a Search Console property you control. Download its JSON key and store it outside the project. Stop the application before setting the key path. Configure it with:
+In Google Cloud, enable the Search Console API and create a service account. Grant that service account read access to a Search Console property you control. Download its JSON key and store it outside the project with Windows permissions limited to the account running the app. Keep the key out of Git, logs, backups shared with others and frontend environment variables. Stop the application before setting the key path. Configure it with:
 
 ```powershell
 ./scripts/setup-dev.ps1 -CredentialPath 'C:/Private/search-console-key.json'
